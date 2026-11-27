@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dmm Menu</title>
+<style>
+:root{--blue:#0a4aa6;--blue2:#e8f0fc;--ink:#111;--line:#c9d6ea;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{position:relative;background:#fff;color:var(--ink);padding:10px 16px 12px;border-bottom:4px solid var(--blue)}
+header svg{display:block;width:100%;max-width:300px;height:auto}
+header h1{margin:0;font-size:26px}
+header p{margin:2px 0 0;font-size:16px;font-weight:700;color:var(--blue)}
+main{max-width:640px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;min-width:0;padding:11px 2px;font:inherit;font-size:16px;font-weight:700;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:10px;cursor:pointer}
+.tabs.m button{font-size:15px}
+.tabs button.on{background:var(--blue);color:#fff}
+.card{border:2px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.card h2{margin:0 0 6px;font-size:19px;color:var(--blue)}
+.card p{margin:0}
+h2.q{color:var(--blue);margin:16px 0 8px;font-size:20px}
+label{display:block;font-weight:700;margin:8px 0 4px}
+select,input,textarea{font:inherit;padding:8px;border:2px solid var(--line);border-radius:8px;width:100%;color:var(--ink);background:#fff}
+ol{list-style:none;margin:0;padding:0}
+li.row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;margin-bottom:8px}
+li.row.me{border-color:var(--blue);background:var(--blue2)}
+.pos{flex:none;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.name{flex:1;font-weight:800;font-size:20px}
+.name small{display:block;font-weight:400;font-size:14px;color:#333}
+.time{font-weight:800;color:var(--blue);font-size:20px}
+.note{font-size:15px;color:#333;margin-top:10px}
+#admin{max-width:640px;margin:0 auto;padding:0 16px 40px}
+#admin details{border:2px solid var(--ink);border-radius:12px;padding:12px}
+#admin summary{font-weight:800;cursor:pointer}
+#admin details details{border:2px solid var(--line);margin:8px 0;padding:8px}
+.g{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:6px;margin-bottom:6px;align-items:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{padding:12px 16px;font:inherit;font-weight:700;border-radius:10px;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;margin:8px 8px 0 0}
+.btn.alt{background:#fff;color:var(--blue)}
+.x{padding:8px 10px;border:2px solid var(--ink);background:#fff;border-radius:8px;font-weight:800;cursor:pointer}
+#msg{font-weight:700;margin-top:8px}
+.gbtn{background:none;border:0;color:#8a97ad;font:inherit;font-size:13px;padding:8px 10px;cursor:pointer;opacity:.7}
+#gtop{position:absolute;top:6px;right:6px;color:#8a97ad;opacity:.8}
+footer{text-align:center;padding:8px 0 28px}
+#gbot{color:var(--blue);border:2px solid var(--blue);border-radius:10px;font-size:16px;font-weight:700;padding:10px 24px;opacity:1;background:#fff}
+#lg{margin-top:14px}
+#sobre{max-width:640px;margin:8px auto 0;padding:0 16px}
+#sobre details{border:2px solid var(--blue);border-radius:12px;padding:12px 14px}
+#sobre summary{font-weight:800;font-size:18px;color:var(--blue);cursor:pointer}
+#sobre p{margin:10px 0 0}
+</style>
+</head>
+<body>
+<header>
+  <button class="gbtn" id="gtop" aria-label="Gestão">⚙</button><svg viewBox="0 0 480 160" role="img" aria-label="Dmm Menu"><rect x="20" y="20" width="120" height="120" rx="28" fill="#0a4aa6"/><circle cx="80" cy="80" r="30" fill="#fff"/><circle cx="80" cy="80" r="20" fill="none" stroke="#0a4aa6" stroke-width="3"/><g stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"><path d="M34 52v12q0 6 6 6t6-6V52"/><path d="M40 70v38"/></g><path d="M122 52q10 6 8 26h-8z" fill="#fff"/><path d="M122 78v30" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="160" y="92" font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="56" font-weight="800" fill="#111">Dmm <tspan fill="#0a4aa6">Menu</tspan></text><text x="162" y="122" font-family="system-ui,-apple-system,'Segoe UI',Arial,sans-serif" font-size="17" font-weight="600" fill="#333" letter-spacing="1.5">FILA DAS REFEIÇÕES</text></svg>
+  <p id="week"></p>
+</header>
+<main id="app"></main>
+<section id="sobre"><details><summary>Sobre nós</summary><p><b>Alunos:</b> Anna Celina Ferreira de Andrade, Davy Santos Torres, José Alef Bezerra, Nívia Clara Almeida e Thayná da Costa Viana.</p><p><b>Turma:</b> 300 INT</p><p><b>Professor:</b> Francisco Henrique de Campos Ribeiro</p></details></section>
+<section id="admin"></section>
+<footer><button class="gbtn" id="gbot">Gestão</button></footer>
+<script type="application/json" id="state">{"week":"Semana de 09/11 a 13/11/2026","days":["Segunda","Terça","Quarta","Quinta","Sexta"],"meals":[{"name":"Lanche da manhã","start":"09:10","end":"09:30"},{"name":"Almoço","start":"12:00","end":"13:20"},{"name":"Lanche da tarde","start":"15:00","end":"15:20"}],"menu":[["Cuscuz e café","Carne ao molho, arroz com feijão misturado e salada","Biscoito com suco"],["Farofa de ovo com café","Frango cozido, arroz e macarrão","Pão com suco"],["Caldo de ovo e carne moída","Maria Isabel com melancia","Torrada e Nescau"],["Cuscuz com calabresa e Nescau","Frango assado, arroz e feijão","Vitamina de goiaba e biscoito"],["Pão com carne e suco","Feijoada","Maçã"]],"turmas":[{"n":"EPT100","a":100,"x":[10,18,8,20,14]},{"n":"EPT101","a":100,"x":[20,6,16,12,4]},{"n":"EPT102","a":100,"x":[4,14,22,10,18]},{"n":"EPT103","a":100,"x":[16,22,6,18,10]},{"n":"ADM200","a":100,"x":[22,4,12,6,16]},{"n":"ADM300","a":100,"x":[8,12,18,22,6]},{"n":"INT200","a":100,"x":[14,20,4,16,22]},{"n":"INT201","a":100,"x":[6,10,20,4,12]},{"n":"INT300","a":100,"x":[18,8,14,8,20]},{"n":"INT301","a":100,"x":[12,16,10,14,8]}]}</script>
+<script>
+const S=JSON.parse(document.getElementById('state').textContent);
+let day=(()=>{const g=new Date().getDay();return g>=1&&g<=5?g-1:0})(),cur=0,mine='';
+try{mine=localStorage.getItem('minhaTurma')||''}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>n.toFixed(2).replace('.',',');
+const freq=(t,d)=>{const a=+t.a||0;return a>0?Math.max(0,100-(+(t.x||[])[d]||0)/a*100):0};
+const ranked=()=>S.turmas.map(t=>({n:t.n,a:+t.a||0,x:+(t.x||[])[day]||0,f:freq(t,day)})).sort((a,b)=>b.f-a.f||a.n.localeCompare(b.n,'pt'));
+const tm=s=>{const [h,m]=s.split(':').map(Number);return h*60+m};
+const hh=x=>{x=Math.round(x);return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+
+function render(){
+  $('week').textContent=S.week+' · ordem pela frequência';
+  const r=ranked(),m=S.meals[cur],a=tm(m.start),b=tm(m.end),slot=r.length?(b-a)/r.length:0;
+  $('app').innerHTML=
+   '<div class="tabs">'+S.days.map((d,i)=>'<button data-d="'+i+'" class="'+(i===day?'on':'')+'">'+esc(d.slice(0,3))+'</button>').join('')+'</div>'+
+   '<div class="tabs m">'+S.meals.map((x,i)=>'<button data-i="'+i+'" class="'+(i===cur?'on':'')+'">'+esc(x.name)+'</button>').join('')+'</div>'+
+   '<div class="card"><h2>'+esc(S.days[day])+' · '+esc(m.name)+'</h2><p>'+esc((S.menu[day]||[])[cur]||'')+'</p></div>'+
+   '<label for="sel">Minha turma</label><select id="sel"><option value="">Escolha...</option>'+S.turmas.map(t=>'<option'+(t.n===mine?' selected':'')+'>'+esc(t.n)+'</option>').join('')+'</select>'+
+   '<h2 class="q">Ordem da fila · '+esc(m.start)+' às '+esc(m.end)+'</h2><ol>'+
+   r.map((t,i)=>'<li class="row'+(t.n===mine?' me':'')+'"><span class="pos">'+(i+1)+'</span><span class="name">'+esc(t.n)+'<small>Frequência: '+fmt(t.f)+'% · '+t.x+' faltas de '+t.a+' alunos</small></span><span class="time">'+hh(a+i*slot)+'</span></li>').join('')+'</ol>'+
+   '<p class="note">Ordem do dia: quem tem menos faltas (maior frequência) entra primeiro. Cada turma tem cerca de '+(Math.round(slot*10)/10).toString().replace('.',',')+' min. Respeite a ordem e o horário da sua turma.</p>';
+  document.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{day=+x.dataset.d;render()});
+  document.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{cur=+x.dataset.i;render()});
+  $('sel').onchange=e=>{mine=e.target.value;try{localStorage.setItem('minhaTurma',mine)}catch(x){}render()};
+}
+
+function adminUI(open){
+  const A=$('admin');
+  A.innerHTML='<details'+(open?' open':'')+'><summary>Painel da gestão</summary>'+
+  '<label>Semana de referência</label><input id="aw" value="'+esc(S.week)+'">'+
+  '<h3>Horários das refeições</h3>'+S.meals.map((m,i)=>'<label>'+esc(m.name)+'</label><div class="g2"><input type="time" data-ms="'+i+'" data-k="start" value="'+m.start+'"><input type="time" data-ms="'+i+'" data-k="end" value="'+m.end+'"></div>').join('')+
+  '<h3>Cardápio</h3>'+S.days.map((d,i)=>'<details><summary>'+esc(d)+'</summary>'+S.meals.map((m,j)=>'<label>'+esc(m.name)+'</label><input data-mn="'+i+'-'+j+'" value="'+esc(S.menu[i][j])+'">').join('')+'</details>').join('')+
+  '<h3>Salas</h3><label for="ad">Dia das faltas</label><select id="ad">'+S.days.map((d,i)=>'<option value="'+i+'"'+(i===adminDay?' selected':'')+'>'+esc(d)+'</option>').join('')+'</select><p class="note">Alunos: número matriculado (fixo). Faltas: faltosos do dia escolhido. A frequência e a fila são calculadas sozinhas.</p><div class="g"><b>Sala</b><b>Alunos</b><b>Faltas</b><span></span></div>'+S.turmas.map((t,i)=>'<div class="g"><input data-t="'+i+'" data-k="n" value="'+esc(t.n)+'"><input data-t="'+i+'" data-k="a" type="number" min="0" value="'+t.a+'"><input data-t="'+i+'" data-k="x" type="number" min="0" value="'+((t.x||[])[adminDay]||0)+'"><button class="x" data-del="'+i+'">×</button></div>').join('')+
+  '<button class="btn alt" id="add">+ Sala</button><button class="btn" id="pub">Salvar e publicar</button><button class="btn alt" id="out">Sair</button><div id="msg"></div></details>';
+  $('aw').oninput=e=>{S.week=e.target.value;render()};
+  $('ad').onchange=e=>{adminDay=+e.target.value;day=adminDay;render();adminUI(true)};
+  A.querySelectorAll('[data-ms]').forEach(el=>el.oninput=()=>{if(el.value){S.meals[el.dataset.ms][el.dataset.k]=el.value;render()}});
+  A.querySelectorAll('[data-mn]').forEach(el=>el.oninput=()=>{const [d,m]=el.dataset.mn.split('-');S.menu[d][m]=el.value;render()});
+  A.querySelectorAll('[data-t]').forEach(el=>el.oninput=()=>{const k=el.dataset.k;const t=S.turmas[el.dataset.t];if(k==='n')t.n=el.value;else if(k==='a')t.a=+el.value||0;else{t.x=t.x||[0,0,0,0,0];t.x[adminDay]=+el.value||0}render()});
+  A.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.turmas.splice(+b.dataset.del,1);render();adminUI(true)});
+  $('add').onclick=()=>{S.turmas.push({n:'Nova sala',a:30,x:[0,0,0,0,0]});render();adminUI(true)};
+  $('pub').onclick=publish;
+  $('out').onclick=()=>{logged=false;$('admin').innerHTML=''};
+}
+
+async function publish(){
+  const msg=t=>{$('msg').textContent=t};
+  try{
+    const a=await claude.use('artifact');
+    if(!a){msg('Publicação indisponível nesta visualização.');return}
+    const c=document.documentElement.cloneNode(true);
+    c.querySelector('#state').textContent=JSON.stringify(S).replace(/</g,'\\u003c');
+    c.querySelector('#app').innerHTML='';
+    c.querySelector('#admin').innerHTML='';
+    msg('Publicando...');
+    await a.publish('<!doctype html>\n'+c.outerHTML);
+  }catch(e){msg('Não foi possível publicar. Só o dono da página consegue publicar.')}
+}
+
+render();
+const USER='admin',PASS='1245';let logged=false,adminDay=0;
+function loginUI(){
+  $('admin').innerHTML='<div class="card" id="lg"><h2>Entrar na gestão</h2><label for="lu">Usuário</label><input id="lu" autocomplete="username" autocapitalize="none"><label for="lp">Senha</label><input id="lp" type="password" autocomplete="current-password"><div id="lm" class="note"></div><button class="btn" id="lok">Entrar</button><button class="btn alt" id="lcx">Cancelar</button></div>';
+  const go=()=>{
+    if($('lu').value.trim()===USER&&$('lp').value===PASS){logged=true;adminUI(true)}
+    else{$('lm').textContent='Usuário ou senha incorreta.';$('lp').value=''}
+  };
+  $('lok').onclick=go;
+  $('lp').onkeydown=e=>{if(e.key==='Enter')go()};
+  $('lcx').onclick=()=>{$('admin').innerHTML=''};
+  $('lu').focus();
+}
+function openAdmin(){
+  adminDay=day;if(logged)adminUI(true);else loginUI();
+  $('admin').scrollIntoView({behavior:'smooth'});
+}
+$('gtop').onclick=openAdmin;
+$('gbot').onclick=openAdmin;
+</script>
+</body>
+</html>
